@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily IT Business English</title>
 
-  <!-- 讓它像 App -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
   <style>
     body {
@@ -66,7 +64,7 @@
 </head>
 <body>
 
-<div class="date" id="date"></div>
+<div class="date" id="date">📅</div>
 
 <div class="tabs">
   <button onclick="switchMode('meeting')">會議</button>
@@ -75,60 +73,65 @@
   <button onclick="switchMode('business')">商務</button>
 </div>
 
-<div class="word" id="word"></div>
+<div class="word" id="word">Loading...</div>
 <div class="meaning" id="meaning"></div>
 <div class="example" id="example"></div>
 
 <button class="done" onclick="done()">✅ 今天看過了</button>
 
 <script>
-const vocab = {
-  meeting: [
-    ["align", "對齊共識", "Let’s align on the technical approach."],
-    ["clarify", "釐清", "Could you clarify the requirements?"],
-    ["follow up", "後續追蹤", "I’ll follow up after the meeting."]
-  ],
-  project: [
-    ["scope", "範圍", "This change is outside the project scope."],
-    ["timeline", "時程", "We need to revise the timeline."],
-    ["estimate", "估時", "We estimate this will take two weeks."]
-  ],
-  system: [
-    ["architecture", "系統架構", "We need to review the system architecture."],
-    ["deployment", "部署", "Deployment is scheduled for tonight."],
-    ["rollback", "回滾", "We had to rollback due to an issue."]
-  ],
-  business: [
-    ["approve", "核准", "The proposal has been approved."],
-    ["impact", "影響", "This change will have a major impact."],
-    ["finalize", "定案", "We’ll finalize the plan tomorrow."]
-  ]
-};
+document.addEventListener("DOMContentLoaded", function () {
 
-let mode = "meeting";
-const today = new Date().toISOString().slice(0, 10);
-document.getElementById("date").textContent = "📅 " + today;
+  const vocab = {
+    meeting: [
+      ["align", "對齊共識", "Let’s align on the technical approach."],
+      ["clarify", "釐清", "Could you clarify the requirements?"],
+      ["follow up", "後續追蹤", "I’ll follow up after the meeting."]
+    ],
+    project: [
+      ["scope", "範圍", "This change is outside the project scope."],
+      ["timeline", "時程", "We need to revise the timeline."],
+      ["estimate", "估時", "We estimate this will take two weeks."]
+    ],
+    system: [
+      ["architecture", "系統架構", "We need to review the system architecture."],
+      ["deployment", "部署", "Deployment is scheduled for tonight."],
+      ["rollback", "回滾", "We had to rollback due to an issue."]
+    ],
+    business: [
+      ["approve", "核准", "The proposal has been approved."],
+      ["impact", "影響", "This change will have a major impact."],
+      ["finalize", "定案", "We’ll finalize the plan tomorrow."]
+    ]
+  };
 
-function pick() {
-  const list = vocab[mode];
-  const index =
-    today.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % list.length;
-  document.getElementById("word").textContent = list[index][0].toUpperCase();
-  document.getElementById("meaning").textContent = list[index][1];
-  document.getElementById("example").textContent = "💬 " + list[index][2];
-}
+  let mode = "meeting";
 
-function switchMode(m) {
-  mode = m;
-  pick();
-}
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById("date").textContent = "📅 " + today;
 
-function done() {
-  document.getElementById("example").textContent =
-    "✅ 今天有看、有想過，就夠了。";
-}
+  function pick() {
+    const list = vocab[mode];
+    const index =
+      today.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % list.length;
 
-pick();
+    document.getElementById("word").textContent = list[index][0].toUpperCase();
+    document.getElementById("meaning").textContent = list[index][1];
+    document.getElementById("example").textContent = "💬 " + list[index][2];
+  }
+
+  window.switchMode = function (m) {
+    mode = m;
+    pick();
+  };
+
+  window.done = function () {
+    document.getElementById("example").textContent =
+      "✅ 今天有看、有想過，就夠了。";
+  };
+
+  pick(); // ✅ iOS 關鍵：DOM 完成後再跑
+});
 </script>
 
 </body>
